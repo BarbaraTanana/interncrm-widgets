@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<widget id="interncrm.mentorworkload.MentorWorkload" pluginWidget="true" needsEntityContext="false" offlineCapable="true"
+        supportedPlatform="Web"
+        xmlns="http://www.mendix.com/widget/1.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.mendix.com/widget/1.0/ ../node_modules/mendix/custom_widget.xsd">
+    <name>Mentor workload</name>
+    <description>One bar per mentor, split into intern statuses</description>
+    <studioProCategory>InternCRM</studioProCategory>
+    <properties>
+        <propertyGroup caption="Data">
+            <property key="rows" type="datasource" isList="true" required="false">
+                <caption>Rows</caption>
+                <description>One row per intern (count 1) and per mentor (count 0), e.g. microflow DS_AdminHome_MentorWorkload. Rows are grouped by mentor.</description>
+            </property>
+            <property key="mentorAttr" type="attribute" dataSource="rows" required="false">
+                <caption>Mentor</caption>
+                <description>Mentor display name</description>
+                <attributeTypes>
+                    <attributeType name="String"/>
+                </attributeTypes>
+            </property>
+            <property key="statusAttr" type="attribute" dataSource="rows" required="false">
+                <caption>Status</caption>
+                <description>Status key: TopPerformer, OnTrack, CheckDue, NeedsFeedback, NewIntern</description>
+                <attributeTypes>
+                    <attributeType name="String"/>
+                </attributeTypes>
+            </property>
+            <property key="countAttr" type="attribute" dataSource="rows" required="false">
+                <caption>Count</caption>
+                <description>Number of interns the row stands for</description>
+                <attributeTypes>
+                    <attributeType name="Integer"/>
+                </attributeTypes>
+            </property>
+            <property key="unassignedAttr" type="attribute" dataSource="rows" required="false">
+                <caption>Without mentor</caption>
+                <description>True for interns without a mentor; that bar is shown last</description>
+                <attributeTypes>
+                    <attributeType name="Boolean"/>
+                </attributeTypes>
+            </property>
+        </propertyGroup>
+        <propertyGroup caption="Behavior">
+            <property key="onBarClick" type="action" dataSource="rows" required="false">
+                <caption>On bar click</caption>
+                <description>Runs with a row of the clicked mentor</description>
+            </property>
+        </propertyGroup>
+        <propertyGroup caption="Appearance">
+            <property key="title" type="string" required="false" defaultValue="Mentor workload">
+                <caption>Title</caption>
+                <description>Heading of the card; leave empty to hide</description>
+            </property>
+            <property key="maxValue" type="integer" defaultValue="0">
+                <caption>Scale maximum</caption>
+                <description>Interns that fill a whole bar; 0 = the largest mentor</description>
+            </property>
+            <property key="colorTop" type="string" required="false" defaultValue="#236e39">
+                <caption>Top performer colour</caption>
+                <description>CSS colour</description>
+            </property>
+            <property key="colorOnTrack" type="string" required="false" defaultValue="#7cc38f">
+                <caption>On track colour</caption>
+                <description>CSS colour</description>
+            </property>
+            <property key="colorCheckDue" type="string" required="false" defaultValue="#e2b33c">
+                <caption>Check due colour</caption>
+                <description>CSS colour</description>
+            </property>
+            <property key="colorNeedsFeedback" type="string" required="false" defaultValue="#9e2b3b">
+                <caption>Needs feedback colour</caption>
+                <description>CSS colour</description>
+            </property>
+            <property key="colorNew" type="string" required="false" defaultValue="#c9c1be">
+                <caption>New colour</caption>
+                <description>CSS colour</description>
+            </property>
+        </propertyGroup>
+    </properties>
+</widget>

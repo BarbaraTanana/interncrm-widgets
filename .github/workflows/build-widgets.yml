@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        widget: [skills-radar, topic-coverage]
+        widget: [skills-radar, topic-coverage, mentor-workload]
     defaults:
       run:
         working-directory: ${{ matrix.widget }}
