@@ -41,6 +41,7 @@
     display: grid;
     align-items: stretch;
     font-size: 12px;
+    overflow-x: auto;
 }
 .icrm-cov__corner,
 .icrm-cov__week {

@@ -1,7 +1,7 @@
 {
   "name": "topiccoverage",
   "widgetName": "TopicCoverage",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Topics x weeks coverage map of an intern (InternCRM, MVP-21)",
   "copyright": "InternCRM 2026",
   "author": "InternCRM team",

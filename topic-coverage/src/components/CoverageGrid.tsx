@@ -96,7 +96,7 @@ export function CoverageGrid(props: CoverageGridProps): ReactElement {
     const weekNumbers = Array.from({ length: weeks }, (_, i) => i + 1);
 
     const gridStyle: CSSProperties = {
-        gridTemplateColumns: `minmax(150px, 1.6fr) repeat(${weeks}, minmax(24px, 1fr)) 44px`
+        gridTemplateColumns: `minmax(160px, 280px) repeat(${weeks}, minmax(24px, 1fr)) 44px`
     };
 
     const toggleGroup = (name: string): void => {
