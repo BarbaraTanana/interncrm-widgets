@@ -63,3 +63,26 @@
     border: 1px dashed #e3dcd9;
     border-radius: 12px;
 }
+.icrm-radar__value.is-good {
+    fill: #236e39;
+}
+.icrm-radar__value.is-empty {
+    fill: #a39b98;
+    font-weight: 600;
+}
+.icrm-radar__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+.icrm-radar__footer .icrm-radar__legend {
+    margin-top: 0;
+}
+.icrm-radar__note {
+    font-size: 12px;
+    color: #6f686b;
+    margin-left: auto;
+}

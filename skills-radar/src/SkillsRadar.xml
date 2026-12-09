@@ -37,6 +37,14 @@
                 <caption>Color</caption>
                 <description>Main series color</description>
             </property>
+            <property key="note" type="string" required="false" defaultValue="Data · Logic · UI from checks, soft skills from stars">
+                <caption>Footer note</caption>
+                <description>Small text under the chart; leave empty to hide</description>
+            </property>
+            <property key="goodThreshold" type="integer" defaultValue="80">
+                <caption>Good from (%)</caption>
+                <description>Values at or above this share of Max value are shown in green</description>
+            </property>
             <property key="height" type="integer" defaultValue="380">
                 <caption>Height (px)</caption>
                 <description>Height of the chart area</description>

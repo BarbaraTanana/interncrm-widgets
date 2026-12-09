@@ -16,6 +16,8 @@ interface RadarChartProps {
     showValues?: boolean;
     compareLabel?: string;
     emptyText?: string;
+    note?: string;
+    goodThreshold?: number;
 }
 
 const VIEW_W = 420;
@@ -52,6 +54,13 @@ export function RadarChart(props: RadarChartProps): ReactElement {
     };
     const polygon = (values: Array<number | undefined>): string =>
         values.map((v, i) => at(i, v ?? 0).map(x => x.toFixed(1)).join(",")).join(" ");
+    // Axes without a value are skipped, so an unrated axis does not look like a 0% dip.
+    const ratedPolygon = (values: Array<number | undefined>): string =>
+        values
+            .map((v, i) => (v === undefined ? null : at(i, v).map(x => x.toFixed(1)).join(",")))
+            .filter((xy): xy is string => xy !== null)
+            .join(" ");
+    const goodThreshold = props.goodThreshold ?? 80;
 
     const ringPolys = Array.from({ length: rings }, (_, k) => polygon(points.map(() => (maxValue * (k + 1)) / rings)));
     const hasCompare = points.some(p => p.compare !== undefined);
@@ -83,7 +92,7 @@ export function RadarChart(props: RadarChartProps): ReactElement {
                 })}
                 {hasCompare && (
                     <polygon
-                        points={polygon(points.map(p => p.compare))}
+                        points={ratedPolygon(points.map(p => p.compare))}
                         fill="none"
                         stroke={compareColor}
                         strokeWidth={2}
@@ -91,7 +100,7 @@ export function RadarChart(props: RadarChartProps): ReactElement {
                     />
                 )}
                 <polygon
-                    points={polygon(points.map(p => p.value))}
+                    points={ratedPolygon(points.map(p => p.value))}
                     fill={color}
                     fillOpacity={0.16}
                     stroke={color}
@@ -131,7 +140,19 @@ export function RadarChart(props: RadarChartProps): ReactElement {
                                 {p.label}
                             </text>
                             {showValues && (
-                                <text x={lx} y={ly + 15} textAnchor={anchor} className="icrm-radar__value">
+                                <text
+                                    x={lx}
+                                    y={ly + 15}
+                                    textAnchor={anchor}
+                                    className={
+                                        "icrm-radar__value" +
+                                        (p.value === undefined
+                                            ? " is-empty"
+                                            : (p.value * 100) / maxValue >= goodThreshold
+                                            ? " is-good"
+                                            : "")
+                                    }
+                                >
                                     {p.value === undefined ? "—" : `${Math.round(p.value)}%`}
                                 </text>
                             )}
@@ -139,16 +160,23 @@ export function RadarChart(props: RadarChartProps): ReactElement {
                     );
                 })}
             </svg>
-            {hasCompare && (
-                <div className="icrm-radar__legend">
-                    <span>
-                        <i style={{ background: color }} />
-                        Now
-                    </span>
-                    <span>
-                        <i className="is-dashed" style={{ borderColor: compareColor }} />
-                        {props.compareLabel ?? "Previous"}
-                    </span>
+            {(hasCompare || props.note) && (
+                <div className="icrm-radar__footer">
+                    {hasCompare ? (
+                        <div className="icrm-radar__legend">
+                            <span>
+                                <i style={{ background: color }} />
+                                Now
+                            </span>
+                            <span>
+                                <i className="is-dashed" style={{ borderColor: compareColor }} />
+                                {props.compareLabel ?? "Previous"}
+                            </span>
+                        </div>
+                    ) : (
+                        <span />
+                    )}
+                    {props.note && <div className="icrm-radar__note">{props.note}</div>}
                 </div>
             )}
         </div>

@@ -41,6 +41,8 @@ export function SkillsRadar(props: SkillsRadarContainerProps): ReactElement {
                 color={props.color || "#9e2b3b"}
                 height={height}
                 emptyText="No ratings yet"
+                note={props.note || undefined}
+                goodThreshold={props.goodThreshold > 0 ? props.goodThreshold : 80}
             />
         </div>
     );
