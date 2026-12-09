@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<widget id="interncrm.skillsradar.SkillsRadar" pluginWidget="true" needsEntityContext="false" offlineCapable="true"
+        supportedPlatform="Web"
+        xmlns="http://www.mendix.com/widget/1.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.mendix.com/widget/1.0/ ../node_modules/mendix/custom_widget.xsd">
+    <name>Skills radar</name>
+    <description>Radar chart of skill values (trial build with fixed demo data)</description>
+    <studioProCategory>InternCRM</studioProCategory>
+    <properties>
+        <propertyGroup caption="Appearance">
+            <property key="maxValue" type="integer" defaultValue="100">
+                <caption>Max value</caption>
+                <description>Value of the outer ring</description>
+            </property>
+            <property key="color" type="string" required="false" defaultValue="#9e2b3b">
+                <caption>Color</caption>
+                <description>Main series color</description>
+            </property>
+            <property key="height" type="integer" defaultValue="340">
+                <caption>Height (px)</caption>
+                <description>Height of the chart area</description>
+            </property>
+        </propertyGroup>
+    </properties>
+</widget>

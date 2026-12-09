@@ -1,0 +1,47 @@
+name: Build widgets
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        widget: [skills-radar]
+    defaults:
+      run:
+        working-directory: ${{ matrix.widget }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: ${{ matrix.widget }}/package-lock.json
+
+      # The build tools copy the .mpk into config.projectPath/widgets when that folder exists.
+      # On the runner there is no Mendix project, so create an empty target to keep the step quiet.
+      - name: Prepare project path
+        run: mkdir -p "../../Office Seating Management-main/widgets"
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+
+      - name: Build release
+        run: npm run release
+
+      - name: Upload .mpk
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.widget }}-mpk
+          path: ${{ matrix.widget }}/dist/**/*.mpk
+          if-no-files-found: error

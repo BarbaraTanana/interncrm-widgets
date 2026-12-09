@@ -1,0 +1,156 @@
+import { ReactElement, useState } from "react";
+
+export interface RadarPoint {
+    label: string;
+    value: number | undefined;
+    compare?: number | undefined;
+}
+
+interface RadarChartProps {
+    points: RadarPoint[];
+    maxValue: number;
+    color: string;
+    compareColor?: string;
+    height: number;
+    rings?: number;
+    showValues?: boolean;
+    compareLabel?: string;
+    emptyText?: string;
+}
+
+const VIEW_W = 420;
+const LABEL_PAD = 36;
+
+function clamp(v: number, max: number): number {
+    return Math.max(0, Math.min(max, v));
+}
+
+export function RadarChart(props: RadarChartProps): ReactElement {
+    const { points, maxValue, color, height } = props;
+    const compareColor = props.compareColor ?? "#6f686b";
+    const rings = props.rings ?? 4;
+    const showValues = props.showValues ?? true;
+    const [active, setActive] = useState<number | null>(null);
+
+    const drawable = points.filter(p => p.value !== undefined);
+    if (points.length < 3 || drawable.length === 0) {
+        return (
+            <div className="icrm-radar__empty" style={{ height }}>
+                {props.emptyText ?? "No ratings yet"}
+            </div>
+        );
+    }
+
+    const n = points.length;
+    const cx = VIEW_W / 2;
+    const cy = height / 2;
+    const radius = Math.max(40, Math.min(VIEW_W / 2, height / 2) - LABEL_PAD - (showValues ? 14 : 4));
+    const at = (i: number, v: number): [number, number] => {
+        const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+        const r = (radius * clamp(v, maxValue)) / maxValue;
+        return [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+    };
+    const polygon = (values: Array<number | undefined>): string =>
+        values.map((v, i) => at(i, v ?? 0).map(x => x.toFixed(1)).join(",")).join(" ");
+
+    const ringPolys = Array.from({ length: rings }, (_, k) => polygon(points.map(() => (maxValue * (k + 1)) / rings)));
+    const hasCompare = points.some(p => p.compare !== undefined);
+    const ariaLabel =
+        "Skills radar: " +
+        points.map(p => `${p.label} ${p.value === undefined ? "no value" : Math.round(p.value)}`).join(", ");
+
+    return (
+        <div className="icrm-radar__wrap">
+            <svg
+                className="icrm-radar__svg"
+                viewBox={`0 0 ${VIEW_W} ${height}`}
+                width="100%"
+                height={height}
+                role="img"
+                aria-label={ariaLabel}
+            >
+                {ringPolys.map((pts, k) => (
+                    <polygon
+                        key={k}
+                        points={pts}
+                        fill={k === rings - 1 ? "#fcfaf9" : "none"}
+                        stroke={k === rings - 1 ? "#e3dcd9" : "#eee7e4"}
+                    />
+                ))}
+                {points.map((_, i) => {
+                    const [x, y] = at(i, maxValue);
+                    return <line key={i} x1={cx} y1={cy} x2={x} y2={y} stroke="#eee7e4" />;
+                })}
+                {hasCompare && (
+                    <polygon
+                        points={polygon(points.map(p => p.compare))}
+                        fill="none"
+                        stroke={compareColor}
+                        strokeWidth={2}
+                        strokeDasharray="5 4"
+                    />
+                )}
+                <polygon
+                    points={polygon(points.map(p => p.value))}
+                    fill={color}
+                    fillOpacity={0.16}
+                    stroke={color}
+                    strokeWidth={2.5}
+                    strokeLinejoin="round"
+                />
+                {points.map((p, i) => {
+                    if (p.value === undefined) {
+                        return null;
+                    }
+                    const [x, y] = at(i, p.value);
+                    return (
+                        <circle
+                            key={i}
+                            cx={x}
+                            cy={y}
+                            r={active === i ? 6 : 4}
+                            fill={color}
+                            tabIndex={0}
+                            onMouseEnter={() => setActive(i)}
+                            onMouseLeave={() => setActive(null)}
+                            onFocus={() => setActive(i)}
+                            onBlur={() => setActive(null)}
+                        >
+                            <title>{`${p.label} · ${Math.round(p.value)}%`}</title>
+                        </circle>
+                    );
+                })}
+                {points.map((p, i) => {
+                    const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+                    const lx = cx + Math.cos(a) * (radius + 22);
+                    const ly = cy + Math.sin(a) * (radius + 18);
+                    const anchor = Math.abs(Math.cos(a)) < 0.2 ? "middle" : Math.cos(a) > 0 ? "start" : "end";
+                    return (
+                        <g key={i} className={active === i ? "icrm-radar__label is-active" : "icrm-radar__label"}>
+                            <text x={lx} y={ly} textAnchor={anchor} className="icrm-radar__name">
+                                {p.label}
+                            </text>
+                            {showValues && (
+                                <text x={lx} y={ly + 15} textAnchor={anchor} className="icrm-radar__value">
+                                    {p.value === undefined ? "—" : `${Math.round(p.value)}%`}
+                                </text>
+                            )}
+                        </g>
+                    );
+                })}
+            </svg>
+            {hasCompare && (
+                <div className="icrm-radar__legend">
+                    <span>
+                        <i style={{ background: color }} />
+                        Now
+                    </span>
+                    <span>
+                        <i className="is-dashed" style={{ borderColor: compareColor }} />
+                        {props.compareLabel ?? "Previous"}
+                    </span>
+                </div>
+            )}
+        </div>
+    );
+}
