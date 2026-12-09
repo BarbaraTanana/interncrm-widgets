@@ -1,12 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
-<widget id="interncrm.skillsradar.SkillsRadar" pluginWidget="true" needsEntityContext="false" offlineCapable="true"
+<widget id="interncrm.skillsradar.SkillsRadar" pluginWidget="true" needsEntityContext="true" offlineCapable="true"
         supportedPlatform="Web"
         xmlns="http://www.mendix.com/widget/1.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="http://www.mendix.com/widget/1.0/ ../node_modules/mendix/custom_widget.xsd">
     <name>Skills radar</name>
-    <description>Radar chart of skill values (trial build with fixed demo data)</description>
+    <description>Radar chart of skill values from a list data source</description>
     <studioProCategory>InternCRM</studioProCategory>
     <properties>
+        <propertyGroup caption="Data">
+            <property key="skillPoints" type="datasource" isList="true" required="false">
+                <caption>Skill points</caption>
+                <description>One object per axis, in display order (e.g. microflow DS_Intern_SkillPoints)</description>
+            </property>
+            <property key="labelAttr" type="attribute" dataSource="skillPoints" required="false">
+                <caption>Label</caption>
+                <description>Axis name</description>
+                <attributeTypes>
+                    <attributeType name="String"/>
+                </attributeTypes>
+            </property>
+            <property key="valueAttr" type="attribute" dataSource="skillPoints" required="false">
+                <caption>Value</caption>
+                <description>Axis value, 0 to Max value</description>
+                <attributeTypes>
+                    <attributeType name="Decimal"/>
+                    <attributeType name="Integer"/>
+                </attributeTypes>
+            </property>
+        </propertyGroup>
         <propertyGroup caption="Appearance">
             <property key="maxValue" type="integer" defaultValue="100">
                 <caption>Max value</caption>
@@ -16,7 +37,7 @@
                 <caption>Color</caption>
                 <description>Main series color</description>
             </property>
-            <property key="height" type="integer" defaultValue="340">
+            <property key="height" type="integer" defaultValue="380">
                 <caption>Height (px)</caption>
                 <description>Height of the chart area</description>
             </property>

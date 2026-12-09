@@ -1,29 +1,46 @@
-import { ReactElement } from "react";
+import { ReactElement, useMemo } from "react";
 import { SkillsRadarContainerProps } from "../typings/SkillsRadarProps";
 import { RadarChart, RadarPoint } from "./components/RadarChart";
 
 import "./ui/SkillsRadar.css";
 
-// Trial build (MVP-20 step 1): fixed demo data to prove the build -> sync -> render chain.
-// The next build replaces DEMO_POINTS with a Mendix data source.
-const DEMO_POINTS: RadarPoint[] = [
-    { label: "Data", value: 85, compare: 80 },
-    { label: "Logic", value: 72, compare: 76 },
-    { label: "UI", value: 89, compare: 72 },
-    { label: "Communication", value: 80, compare: 60 },
-    { label: "Time management", value: 70, compare: 60 },
-    { label: "Code review feedback", value: 90, compare: 70 }
-];
-
+// MVP-20: axes come from a list data source (DS_Intern_SkillPoints -> InternCRM.SkillPoint),
+// one object per axis, in the order the data source returns them.
 export function SkillsRadar(props: SkillsRadarContainerProps): ReactElement {
+    const { skillPoints, labelAttr, valueAttr } = props;
+    const height = props.height > 0 ? props.height : 380;
+
+    const points = useMemo<RadarPoint[]>(() => {
+        if (!skillPoints?.items || !labelAttr || !valueAttr) {
+            return [];
+        }
+        return skillPoints.items.map(item => {
+            const label = labelAttr.get(item).value ?? "";
+            const raw = valueAttr.get(item).value;
+            return { label, value: raw === undefined ? undefined : Number(raw.toString()) };
+        });
+    }, [skillPoints, labelAttr, valueAttr]);
+
+    const className = ["icrm-radar", props.class].filter(Boolean).join(" ");
+
+    if (skillPoints && skillPoints.status === "loading") {
+        return (
+            <div className={className} style={props.style}>
+                <div className="icrm-radar__empty" style={{ height }} aria-busy="true">
+                    Loading…
+                </div>
+            </div>
+        );
+    }
+
     return (
-        <div className={["icrm-radar", props.class].filter(Boolean).join(" ")} style={props.style}>
+        <div className={className} style={props.style}>
             <RadarChart
-                points={DEMO_POINTS}
+                points={points}
                 maxValue={props.maxValue > 0 ? props.maxValue : 100}
                 color={props.color || "#9e2b3b"}
-                height={props.height > 0 ? props.height : 340}
-                compareLabel="Demo comparison"
+                height={height}
+                emptyText="No ratings yet"
             />
         </div>
     );
