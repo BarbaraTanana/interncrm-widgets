@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<widget id="interncrm.topiccoverage.TopicCoverage" pluginWidget="true" needsEntityContext="true" offlineCapable="true"
+        supportedPlatform="Web"
+        xmlns="http://www.mendix.com/widget/1.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.mendix.com/widget/1.0/ ../node_modules/mendix/custom_widget.xsd">
+    <name>Topic coverage</name>
+    <description>Topics by group against weeks, coloured by the topic score in each check</description>
+    <studioProCategory>InternCRM</studioProCategory>
+    <properties>
+        <propertyGroup caption="Data">
+            <property key="cells" type="datasource" isList="true" required="false">
+                <caption>Cells</caption>
+                <description>Week 0 = a topic row (in display order); week 1..N = the topic was asked that week (e.g. microflow DS_Intern_CoverageCells)</description>
+            </property>
+            <property key="topicAttr" type="attribute" dataSource="cells" required="false">
+                <caption>Topic</caption>
+                <description>Topic name</description>
+                <attributeTypes>
+                    <attributeType name="String"/>
+                </attributeTypes>
+            </property>
+            <property key="groupAttr" type="attribute" dataSource="cells" required="false">
+                <caption>Group</caption>
+                <description>Topic group, e.g. Data / Logic / UI</description>
+                <attributeTypes>
+                    <attributeType name="String"/>
+                </attributeTypes>
+            </property>
+            <property key="weekAttr" type="attribute" dataSource="cells" required="false">
+                <caption>Week</caption>
+                <description>0 for a topic row, otherwise the week of the check</description>
+                <attributeTypes>
+                    <attributeType name="Integer"/>
+                </attributeTypes>
+            </property>
+            <property key="scoreAttr" type="attribute" dataSource="cells" required="false">
+                <caption>Score (%)</caption>
+                <description>Topic score in the check, 0-100</description>
+                <attributeTypes>
+                    <attributeType name="Decimal"/>
+                    <attributeType name="Integer"/>
+                </attributeTypes>
+            </property>
+        </propertyGroup>
+        <propertyGroup caption="Behavior">
+            <property key="currentWeek" type="expression" required="false">
+                <caption>Current week</caption>
+                <description>Highlighted column, e.g. $currentObject/CurrentWeek</description>
+                <returnType type="Integer"/>
+            </property>
+            <property key="onCellClick" type="action" required="false">
+                <caption>On cell click</caption>
+                <description>Runs when a coloured cell is clicked</description>
+            </property>
+        </propertyGroup>
+        <propertyGroup caption="Appearance">
+            <property key="title" type="string" required="false" defaultValue="Topic coverage">
+                <caption>Title</caption>
+                <description>Heading of the card; leave empty to hide</description>
+            </property>
+            <property key="weeks" type="integer" defaultValue="12">
+                <caption>Weeks</caption>
+                <description>Number of week columns</description>
+            </property>
+            <property key="groupOrder" type="string" required="false" defaultValue="Data,Logic,UI">
+                <caption>Group order</caption>
+                <description>Comma-separated group names; other groups follow alphabetically</description>
+            </property>
+            <property key="yellowFrom" type="integer" defaultValue="60">
+                <caption>Yellow from (%)</caption>
+                <description>Scores below this are red</description>
+            </property>
+            <property key="greenFrom" type="integer" defaultValue="80">
+                <caption>Green from (%)</caption>
+                <description>Scores at or above this are green</description>
+            </property>
+        </propertyGroup>
+    </properties>
+</widget>

@@ -5,6 +5,7 @@ Custom Mendix pluggable widgets for the InternCRM app (MVP-20…22).
 | Folder | Widget | Story |
 |---|---|---|
 | `skills-radar` | Skills radar | MVP-20 |
+| `topic-coverage` | Topic coverage map | MVP-21 |
 
 ## Build
 

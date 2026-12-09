@@ -1,0 +1,35 @@
+{
+  "name": "topiccoverage",
+  "widgetName": "TopicCoverage",
+  "version": "1.0.0",
+  "description": "Topics x weeks coverage map of an intern (InternCRM, MVP-21)",
+  "copyright": "InternCRM 2026",
+  "author": "InternCRM team",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "license": "Apache-2.0",
+  "config": {
+    "projectPath": "../../Office Seating Management-main/",
+    "mendixHost": "http://localhost:8080",
+    "developmentPort": 3000
+  },
+  "packagePath": "interncrm",
+  "scripts": {
+    "start": "pluggable-widgets-tools start:server",
+    "dev": "pluggable-widgets-tools start:web",
+    "build": "pluggable-widgets-tools build:web",
+    "lint": "pluggable-widgets-tools lint",
+    "release": "pluggable-widgets-tools release:web"
+  },
+  "devDependencies": {
+    "@mendix/pluggable-widgets-tools": "^11.16.1",
+    "@types/big.js": "^6.0.2"
+  },
+  "overrides": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0"
+  }
+}
