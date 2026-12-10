@@ -115,18 +115,8 @@ button.icrm-wl__seg:focus-visible {
     width: 43px;
     text-align: left;
 }
-.icrm-wl__scale {
-    gap: 14px;
-    margin-top: 6px;
-    font-size: 11px;
-    color: #8f878a;
-}
-.icrm-wl__ticks {
-    display: flex;
-    justify-content: space-between;
-}
 .icrm-wl__hint {
-    margin: 12px 0 0;
+    margin: 16px 0 0;
     padding: 10px 12px;
     border-radius: 9px;
     background: #f6f2f1;

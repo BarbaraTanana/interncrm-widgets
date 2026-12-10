@@ -86,7 +86,6 @@ export function WorkloadBars(props: WorkloadBarsProps): ReactElement {
     const bars = buildBars(props.items);
     const largest = Math.max(1, ...bars.map(b => b.total));
     const scale = props.maxValue > 0 ? props.maxValue : Math.max(2, Math.ceil(largest / 2) * 2);
-    const ticks = [0, scale / 2, scale];
 
     return (
         <section className="icrm-wl__inner" aria-label={props.title || "Mentor workload"}>
@@ -165,15 +164,6 @@ export function WorkloadBars(props: WorkloadBarsProps): ReactElement {
                                 </span>
                             ];
                         })}
-                    </div>
-                    <div className="icrm-wl__grid icrm-wl__scale" aria-hidden="true">
-                        <span />
-                        <div className="icrm-wl__ticks">
-                            {ticks.map(t => (
-                                <span key={t}>{Number.isInteger(t) ? t : t.toFixed(1)}</span>
-                            ))}
-                        </div>
-                        <span />
                     </div>
                 </>
             )}
