@@ -4,7 +4,7 @@
         xmlns="http://www.mendix.com/widget/1.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="http://www.mendix.com/widget/1.0/ ../node_modules/mendix/custom_widget.xsd">
     <name>Mentor workload</name>
-    <description>One bar per mentor, split into intern statuses</description>
+    <description>One bar per mentor, split into intern statuses; click a segment to open those interns</description>
     <studioProCategory>InternCRM</studioProCategory>
     <properties>
         <propertyGroup caption="Data">
@@ -43,8 +43,8 @@
         </propertyGroup>
         <propertyGroup caption="Behavior">
             <property key="onBarClick" type="action" dataSource="rows" required="false">
-                <caption>On bar click</caption>
-                <description>Runs with a row of the clicked mentor</description>
+                <caption>On segment click</caption>
+                <description>Runs with a row of the clicked mentor and status (e.g. ACT_WorkloadRow_Open)</description>
             </property>
         </propertyGroup>
         <propertyGroup caption="Appearance">
@@ -52,19 +52,27 @@
                 <caption>Title</caption>
                 <description>Heading of the card; leave empty to hide</description>
             </property>
+            <property key="subtitle" type="string" required="false" defaultValue="Interns per mentor by status. Mentors with the most open work first.">
+                <caption>Subtitle</caption>
+                <description>Line under the heading; leave empty to hide</description>
+            </property>
+            <property key="hint" type="string" required="false" defaultValue="Click a segment to open the matching interns.">
+                <caption>Hint</caption>
+                <description>Note under the bars; leave empty to hide</description>
+            </property>
             <property key="maxValue" type="integer" defaultValue="0">
                 <caption>Scale maximum</caption>
-                <description>Interns that fill a whole bar; 0 = the largest mentor</description>
+                <description>Interns that fill a whole bar; 0 = the largest mentor rounded up to an even number</description>
             </property>
-            <property key="colorTop" type="string" required="false" defaultValue="#236e39">
+            <property key="colorTop" type="string" required="false" defaultValue="#2B7243">
                 <caption>Top performer colour</caption>
                 <description>CSS colour</description>
             </property>
-            <property key="colorOnTrack" type="string" required="false" defaultValue="#7cc38f">
+            <property key="colorOnTrack" type="string" required="false" defaultValue="#9fd0ad">
                 <caption>On track colour</caption>
                 <description>CSS colour</description>
             </property>
-            <property key="colorCheckDue" type="string" required="false" defaultValue="#e2b33c">
+            <property key="colorCheckDue" type="string" required="false" defaultValue="#E2B24F">
                 <caption>Check due colour</caption>
                 <description>CSS colour</description>
             </property>
@@ -72,7 +80,7 @@
                 <caption>Needs feedback colour</caption>
                 <description>CSS colour</description>
             </property>
-            <property key="colorNew" type="string" required="false" defaultValue="#c9c1be">
+            <property key="colorNew" type="string" required="false" defaultValue="#d9d2cf">
                 <caption>New colour</caption>
                 <description>CSS colour</description>
             </property>

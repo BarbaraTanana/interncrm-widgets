@@ -5,104 +5,26 @@
 }
 .icrm-wl__head {
     display: flex;
-    align-items: baseline;
-    gap: 16px;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
     flex-wrap: wrap;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
 }
 .icrm-wl__title {
     margin: 0;
     font-size: 16px;
-    font-weight: 700;
+    font-weight: 750;
+    line-height: 1.3;
 }
-.icrm-wl__total {
-    margin-left: auto;
+.icrm-wl__subtitle {
     font-size: 12px;
-    color: #5f5a5d;
-}
-.icrm-wl__total strong {
-    color: #252329;
-}
-.icrm-wl__list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-.icrm-wl__row {
-    display: grid;
-    grid-template-columns: minmax(120px, 200px) 1fr 32px minmax(110px, 140px);
-    align-items: center;
-    gap: 12px;
-    width: 100%;
-    margin: 0;
-    padding: 8px 6px;
-    border: 0;
-    border-top: 1px solid #f4efed;
-    border-radius: 0;
-    background: none;
-    font: inherit;
-    font-size: 13px;
-    color: inherit;
-    text-align: left;
-}
-.icrm-wl li:first-child .icrm-wl__row {
-    border-top: 0;
-}
-button.icrm-wl__row {
-    cursor: pointer;
-}
-button.icrm-wl__row:hover {
-    background: #fcfaf9;
-}
-button.icrm-wl__row:focus-visible {
-    outline: 2px solid #9e2b3b;
-    outline-offset: -2px;
-    border-radius: 6px;
-}
-.icrm-wl__row.is-unassigned .icrm-wl__name {
-    color: #9e2b3b;
-    font-style: italic;
-}
-.icrm-wl__name {
-    font-weight: 600;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-.icrm-wl__track {
-    display: block;
-    min-width: 0;
-}
-.icrm-wl__bar {
-    display: flex;
-    gap: 2px;
-    height: 18px;
-    min-width: 8px;
-}
-.icrm-wl__seg {
-    display: block;
-    min-width: 6px;
-    border-radius: 4px;
-}
-.icrm-wl__none {
-    font-size: 12px;
-    color: #a39b98;
-}
-.icrm-wl__count {
-    font-weight: 700;
-    text-align: right;
-}
-.icrm-wl__note {
-    font-size: 11px;
-    font-weight: 600;
-    color: #9e2b3b;
-    white-space: nowrap;
+    color: #6f686b;
 }
 .icrm-wl__legend {
     display: flex;
-    gap: 16px;
+    gap: 12px;
     flex-wrap: wrap;
-    margin-top: 12px;
     font-size: 12px;
     color: #5f5a5d;
 }
@@ -117,6 +39,89 @@ button.icrm-wl__row:focus-visible {
     height: 12px;
     border-radius: 3px;
 }
+.icrm-wl__grid {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr) 70px;
+    gap: 10px 14px;
+    align-items: center;
+}
+.icrm-wl__name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #252329;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.icrm-wl__name.is-unassigned {
+    color: #9e2b3b;
+}
+.icrm-wl__track {
+    min-width: 0;
+}
+.icrm-wl__bar {
+    display: flex;
+    gap: 2px;
+    height: 30px;
+    min-width: 40px;
+}
+.icrm-wl__seg {
+    flex: 1 1 0;
+    min-width: 24px;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+}
+button.icrm-wl__seg {
+    cursor: pointer;
+}
+button.icrm-wl__seg:hover {
+    filter: brightness(0.94);
+}
+button.icrm-wl__seg:focus-visible {
+    outline: 2px solid #252329;
+    outline-offset: 2px;
+}
+.icrm-wl__none {
+    display: flex;
+    align-items: center;
+    height: 30px;
+    font-size: 12px;
+    color: #a39b98;
+}
+.icrm-wl__count {
+    font-size: 13px;
+    color: #5f5a5d;
+    text-align: right;
+    white-space: nowrap;
+}
+.icrm-wl__count b {
+    color: #252329;
+}
+.icrm-wl__scale {
+    gap: 14px;
+    margin-top: 6px;
+    font-size: 11px;
+    color: #8f878a;
+}
+.icrm-wl__ticks {
+    display: flex;
+    justify-content: space-between;
+}
+.icrm-wl__hint {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: #f6f2f1;
+    font-size: 12px;
+    color: #5f5a5d;
+}
 .icrm-wl__empty {
     display: grid;
     place-items: center;
@@ -129,15 +134,8 @@ button.icrm-wl__row:focus-visible {
     border-radius: 12px;
 }
 @media (max-width: 640px) {
-    .icrm-wl__row {
-        grid-template-columns: 1fr 32px;
-        row-gap: 6px;
-    }
-    .icrm-wl__track {
-        grid-column: 1 / -1;
-        grid-row: 2;
-    }
-    .icrm-wl__note {
-        grid-column: 1 / -1;
+    .icrm-wl__grid {
+        grid-template-columns: 96px minmax(0, 1fr) 64px;
+        gap: 10px 8px;
     }
 }

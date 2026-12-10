@@ -13,14 +13,16 @@ export function preview(): ReactElement {
                     { mentor: "Without mentor", status: "NeedsFeedback", count: 1, unassigned: true, index: 4 }
                 ]}
                 statuses={[
-                    { key: "TopPerformer", label: "Top performer", color: "#236e39" },
-                    { key: "OnTrack", label: "On track", color: "#7cc38f" },
-                    { key: "CheckDue", label: "Check due", color: "#e2b33c" },
+                    { key: "TopPerformer", label: "Top performer", color: "#2B7243" },
+                    { key: "OnTrack", label: "On track", color: "#9fd0ad" },
+                    { key: "CheckDue", label: "Check due", color: "#E2B24F" },
                     { key: "NeedsFeedback", label: "Needs feedback", color: "#9e2b3b" },
-                    { key: "NewIntern", label: "New", color: "#c9c1be" }
+                    { key: "NewIntern", label: "New", color: "#d9d2cf" }
                 ]}
                 maxValue={0}
                 title="Mentor workload"
+                subtitle="Interns per mentor by status. Mentors with the most open work first."
+                hint="Click a segment to open the matching interns."
             />
         </div>
     );

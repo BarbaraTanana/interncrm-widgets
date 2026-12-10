@@ -1,4 +1,4 @@
-import { ReactElement } from "react";
+import { CSSProperties, ReactElement } from "react";
 
 export interface WorkloadInput {
     mentor: string;
@@ -19,16 +19,22 @@ export interface WorkloadBarsProps {
     statuses: StatusStyle[];
     maxValue: number;
     title?: string;
-    onBarClick?: (index: number) => void;
+    subtitle?: string;
+    hint?: string;
+    onSegmentClick?: (index: number) => void;
+}
+
+interface Segment {
+    count: number;
+    index: number;
 }
 
 interface MentorBar {
     name: string;
     unassigned: boolean;
-    counts: Map<string, number>;
+    segments: Map<string, Segment>;
     total: number;
     attention: number;
-    firstIndex: number;
 }
 
 const ATTENTION = ["CheckDue", "NeedsFeedback"];
@@ -39,25 +45,20 @@ export function buildBars(items: WorkloadInput[]): MentorBar[] {
         const key = item.unassigned ? "\u0000unassigned" : item.mentor;
         let bar = bars.get(key);
         if (!bar) {
-            bar = {
-                name: item.mentor,
-                unassigned: item.unassigned,
-                counts: new Map(),
-                total: 0,
-                attention: 0,
-                firstIndex: item.index
-            };
+            bar = { name: item.mentor, unassigned: item.unassigned, segments: new Map(), total: 0, attention: 0 };
             bars.set(key, bar);
         }
         if (item.count > 0 && item.status) {
-            bar.counts.set(item.status, (bar.counts.get(item.status) ?? 0) + item.count);
+            const segment = bar.segments.get(item.status) ?? { count: 0, index: item.index };
+            segment.count += item.count;
+            bar.segments.set(item.status, segment);
             bar.total += item.count;
             if (ATTENTION.includes(item.status)) {
                 bar.attention += item.count;
             }
         }
     });
-    // Mentors with the most interns needing a check or feedback first; interns without a mentor last.
+    // Mentors with the most open work (check due + needs feedback) first; interns without a mentor last.
     return Array.from(bars.values())
         .filter(bar => !bar.unassigned || bar.total > 0)
         .sort(
@@ -69,98 +70,114 @@ export function buildBars(items: WorkloadInput[]): MentorBar[] {
         );
 }
 
+/** Dark text on light fills, white text on dark fills. */
+function textOn(color: string): string {
+    const hex = color.trim().replace("#", "");
+    const full = hex.length === 3 ? hex.replace(/./g, c => c + c) : hex;
+    if (!/^[0-9a-fA-F]{6}$/.test(full)) {
+        return "#fff";
+    }
+    const [r, g, b] = [0, 2, 4].map(i => parseInt(full.slice(i, i + 2), 16) / 255);
+    const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    return luminance > 0.55 ? "#252329" : "#fff";
+}
+
 export function WorkloadBars(props: WorkloadBarsProps): ReactElement {
     const bars = buildBars(props.items);
-    const mentors = bars.filter(b => !b.unassigned).length;
-    const interns = bars.reduce((n, b) => n + b.total, 0);
-    const scale = props.maxValue > 0 ? props.maxValue : Math.max(1, ...bars.map(b => b.total));
+    const largest = Math.max(1, ...bars.map(b => b.total));
+    const scale = props.maxValue > 0 ? props.maxValue : Math.max(2, Math.ceil(largest / 2) * 2);
+    const ticks = [0, scale / 2, scale];
 
     return (
-        <div className="icrm-wl__inner">
+        <section className="icrm-wl__inner" aria-label={props.title || "Mentor workload"}>
             <div className="icrm-wl__head">
-                {props.title ? <h2 className="icrm-wl__title">{props.title}</h2> : null}
-                <span className="icrm-wl__total">
-                    <strong>{interns}</strong> interns · <strong>{mentors}</strong> mentors
-                </span>
+                <div>
+                    {props.title ? <h2 className="icrm-wl__title">{props.title}</h2> : null}
+                    {props.subtitle ? <span className="icrm-wl__subtitle">{props.subtitle}</span> : null}
+                </div>
+                <div className="icrm-wl__legend">
+                    {props.statuses.map(s => (
+                        <span key={s.key}>
+                            <i style={{ background: s.color }} />
+                            {s.label}
+                        </span>
+                    ))}
+                </div>
             </div>
 
             {bars.length === 0 ? (
                 <div className="icrm-wl__empty">No mentors yet</div>
             ) : (
-                <ul className="icrm-wl__list">
-                    {bars.map(bar => {
-                        const parts = props.statuses
-                            .filter(s => (bar.counts.get(s.key) ?? 0) > 0)
-                            .map(s => s.label + " " + bar.counts.get(s.key));
-                        const summary =
-                            bar.name +
-                            ": " +
-                            bar.total +
-                            (bar.total === 1 ? " intern" : " interns") +
-                            (parts.length ? " (" + parts.join(", ") + ")" : "");
-                        const width = Math.min(100, (bar.total / scale) * 100);
-                        const rowClass = "icrm-wl__row" + (bar.unassigned ? " is-unassigned" : "");
-                        const content = (
-                            <>
-                                <span className="icrm-wl__name" title={bar.name}>
+                <>
+                    <div className="icrm-wl__grid">
+                        {bars.map(bar => {
+                            const width = Math.min(100, (bar.total / scale) * 100);
+                            const rowKey = (bar.unassigned ? "u-" : "m-") + bar.name;
+                            return [
+                                <span
+                                    key={rowKey + "-name"}
+                                    className={"icrm-wl__name" + (bar.unassigned ? " is-unassigned" : "")}
+                                    title={bar.name}
+                                >
                                     {bar.name}
-                                </span>
-                                <span className="icrm-wl__track">
+                                </span>,
+                                <div key={rowKey + "-bar"} className="icrm-wl__track">
                                     {bar.total > 0 ? (
-                                        <span className="icrm-wl__bar" style={{ width: width + "%" }}>
+                                        <div className="icrm-wl__bar" style={{ width: width + "%" }}>
                                             {props.statuses.map(s => {
-                                                const n = bar.counts.get(s.key) ?? 0;
-                                                return n > 0 ? (
-                                                    <span
+                                                const segment = bar.segments.get(s.key);
+                                                if (!segment) {
+                                                    return null;
+                                                }
+                                                const label =
+                                                    bar.name + ": " + segment.count + " " + s.label.toLowerCase();
+                                                const style: CSSProperties = {
+                                                    flexGrow: segment.count,
+                                                    background: s.color,
+                                                    color: textOn(s.color)
+                                                };
+                                                return props.onSegmentClick ? (
+                                                    <button
                                                         key={s.key}
+                                                        type="button"
                                                         className="icrm-wl__seg"
-                                                        style={{ flexGrow: n, background: s.color }}
-                                                        title={bar.name + " · " + s.label + ": " + n}
-                                                    />
-                                                ) : null;
+                                                        style={style}
+                                                        title={label}
+                                                        aria-label={label}
+                                                        onClick={() => props.onSegmentClick?.(segment.index)}
+                                                    >
+                                                        {segment.count}
+                                                    </button>
+                                                ) : (
+                                                    <span key={s.key} className="icrm-wl__seg" style={style} title={label}>
+                                                        {segment.count}
+                                                    </span>
+                                                );
                                             })}
-                                        </span>
+                                        </div>
                                     ) : (
-                                        <span className="icrm-wl__none">no interns</span>
+                                        <span className="icrm-wl__none">No interns</span>
                                     )}
+                                </div>,
+                                <span key={rowKey + "-total"} className="icrm-wl__count">
+                                    <b>{bar.total}</b> {bar.total === 1 ? "intern" : "interns"}
                                 </span>
-                                <span className="icrm-wl__count">{bar.total}</span>
-                                <span className="icrm-wl__note">
-                                    {bar.attention > 0 ? bar.attention + " need attention" : ""}
-                                </span>
-                            </>
-                        );
-                        return (
-                            <li key={(bar.unassigned ? "u-" : "m-") + bar.name}>
-                                {props.onBarClick ? (
-                                    <button
-                                        type="button"
-                                        className={rowClass}
-                                        title={summary}
-                                        aria-label={summary}
-                                        onClick={() => props.onBarClick?.(bar.firstIndex)}
-                                    >
-                                        {content}
-                                    </button>
-                                ) : (
-                                    <div className={rowClass} title={summary}>
-                                        {content}
-                                    </div>
-                                )}
-                            </li>
-                        );
-                    })}
-                </ul>
+                            ];
+                        })}
+                    </div>
+                    <div className="icrm-wl__grid icrm-wl__scale" aria-hidden="true">
+                        <span />
+                        <div className="icrm-wl__ticks">
+                            {ticks.map(t => (
+                                <span key={t}>{Number.isInteger(t) ? t : t.toFixed(1)}</span>
+                            ))}
+                        </div>
+                        <span />
+                    </div>
+                </>
             )}
 
-            <div className="icrm-wl__legend">
-                {props.statuses.map(s => (
-                    <span key={s.key}>
-                        <i style={{ background: s.color }} />
-                        {s.label}
-                    </span>
-                ))}
-            </div>
-        </div>
+            {props.hint ? <p className="icrm-wl__hint">{props.hint}</p> : null}
+        </section>
     );
 }

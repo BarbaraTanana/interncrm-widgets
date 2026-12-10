@@ -4,7 +4,7 @@ import { StatusStyle, WorkloadBars, WorkloadInput } from "./components/WorkloadB
 
 import "./ui/MentorWorkload.css";
 
-// MVP-22: rows come from DS_AdminHome_MentorWorkload (InternCRM.WorkloadRow): one per intern with its status,
+// MVP-22 (1.1: layout as in the AdminWorkload mockup; click a status segment): rows come from DS_AdminHome_MentorWorkload (InternCRM.WorkloadRow): one per intern with its status,
 // plus one empty row per mentor so mentors without interns still get a bar.
 export function MentorWorkload(props: MentorWorkloadContainerProps): ReactElement {
     const { rows, mentorAttr, statusAttr, countAttr, unassignedAttr, onBarClick } = props;
@@ -27,11 +27,11 @@ export function MentorWorkload(props: MentorWorkloadContainerProps): ReactElemen
 
     const statuses = useMemo<StatusStyle[]>(
         () => [
-            { key: "TopPerformer", label: "Top performer", color: props.colorTop || "#236e39" },
-            { key: "OnTrack", label: "On track", color: props.colorOnTrack || "#7cc38f" },
-            { key: "CheckDue", label: "Check due", color: props.colorCheckDue || "#e2b33c" },
+            { key: "TopPerformer", label: "Top performer", color: props.colorTop || "#2B7243" },
+            { key: "OnTrack", label: "On track", color: props.colorOnTrack || "#9fd0ad" },
+            { key: "CheckDue", label: "Check due", color: props.colorCheckDue || "#E2B24F" },
             { key: "NeedsFeedback", label: "Needs feedback", color: props.colorNeedsFeedback || "#9e2b3b" },
-            { key: "NewIntern", label: "New", color: props.colorNew || "#c9c1be" }
+            { key: "NewIntern", label: "New", color: props.colorNew || "#d9d2cf" }
         ],
         [props.colorTop, props.colorOnTrack, props.colorCheckDue, props.colorNeedsFeedback, props.colorNew]
     );
@@ -69,7 +69,9 @@ export function MentorWorkload(props: MentorWorkloadContainerProps): ReactElemen
                 statuses={statuses}
                 maxValue={props.maxValue}
                 title={props.title || undefined}
-                onBarClick={onBarClick ? handleClick : undefined}
+                subtitle={props.subtitle || undefined}
+                hint={props.hint || undefined}
+                onSegmentClick={onBarClick ? handleClick : undefined}
             />
         </div>
     );
