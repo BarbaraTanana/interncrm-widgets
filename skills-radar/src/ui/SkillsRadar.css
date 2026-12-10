@@ -90,6 +90,7 @@
 .icrm-radar__tabs {
     display: flex;
     width: fit-content;
+    flex-wrap: wrap;
     max-width: 100%;
     gap: 2px;
     padding: 3px;
