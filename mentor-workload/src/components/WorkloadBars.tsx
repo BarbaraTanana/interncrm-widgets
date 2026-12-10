@@ -160,7 +160,8 @@ export function WorkloadBars(props: WorkloadBarsProps): ReactElement {
                                     )}
                                 </div>,
                                 <span key={rowKey + "-total"} className="icrm-wl__count">
-                                    <b>{bar.total}</b> {bar.total === 1 ? "intern" : "interns"}
+                                    <b>{bar.total}</b>
+                                    <span>{bar.total === 1 ? "intern" : "interns"}</span>
                                 </span>
                             ];
                         })}

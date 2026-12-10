@@ -104,6 +104,17 @@ button.icrm-wl__seg:focus-visible {
 .icrm-wl__count b {
     color: #252329;
 }
+/* number and word each in their own column so every row lines up */
+.icrm-wl__count {
+    display: flex;
+    justify-content: flex-end;
+    align-items: baseline;
+    gap: 4px;
+}
+.icrm-wl__count span {
+    width: 43px;
+    text-align: left;
+}
 .icrm-wl__scale {
     gap: 14px;
     margin-top: 6px;
