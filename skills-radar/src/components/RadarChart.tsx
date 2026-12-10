@@ -15,6 +15,8 @@ interface RadarChartProps {
     rings?: number;
     showValues?: boolean;
     compareLabel?: string;
+    nowLabel?: string;
+    hint?: string;
     emptyText?: string;
     note?: string;
     goodThreshold?: number;
@@ -160,19 +162,21 @@ export function RadarChart(props: RadarChartProps): ReactElement {
                     );
                 })}
             </svg>
-            {(hasCompare || props.note) && (
+            {(hasCompare || props.note || props.hint) && (
                 <div className="icrm-radar__footer">
                     {hasCompare ? (
                         <div className="icrm-radar__legend">
                             <span>
                                 <i style={{ background: color }} />
-                                Now
+                                {props.nowLabel ?? "Now"}
                             </span>
                             <span>
                                 <i className="is-dashed" style={{ borderColor: compareColor }} />
                                 {props.compareLabel ?? "Previous"}
                             </span>
                         </div>
+                    ) : props.hint ? (
+                        <div className="icrm-radar__hint">{props.hint}</div>
                     ) : (
                         <span />
                     )}

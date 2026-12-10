@@ -86,3 +86,38 @@
     color: #6f686b;
     margin-left: auto;
 }
+/* MVP-23: compare tabs and hint */
+.icrm-radar__tabs {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    margin: 0 0 10px;
+    background: #f4efed;
+    border-radius: 9px;
+}
+.icrm-radar__tab {
+    border: 0;
+    background: transparent;
+    padding: 5px 12px;
+    border-radius: 7px;
+    font: 600 12px/1.3 Inter, system-ui, sans-serif;
+    color: #5f5a5d;
+    cursor: pointer;
+}
+.icrm-radar__tab:hover {
+    color: #252329;
+}
+.icrm-radar__tab.is-active {
+    background: #fff;
+    color: #9e2b3b;
+    box-shadow: 0 1px 2px rgba(37, 35, 41, 0.12);
+}
+.icrm-radar__tab:focus-visible {
+    outline: 2px solid #9e2b3b;
+    outline-offset: 1px;
+}
+.icrm-radar__hint {
+    font-size: 12px;
+    color: #6f686b;
+    font-style: italic;
+}

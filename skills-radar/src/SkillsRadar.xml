@@ -27,7 +27,43 @@
                     <attributeType name="Integer"/>
                 </attributeTypes>
             </property>
+            <property key="agoAttr" type="attribute" dataSource="skillPoints" required="false">
+                <caption>Value 4 weeks ago</caption>
+                <description>Axis value for the "4 weeks ago" tab; empty = no data</description>
+                <attributeTypes>
+                    <attributeType name="Decimal"/>
+                    <attributeType name="Integer"/>
+                </attributeTypes>
+            </property>
+            <property key="cohortAttr" type="attribute" dataSource="skillPoints" required="false">
+                <caption>Cohort average</caption>
+                <description>Axis value for the "Cohort average" tab; empty = no data</description>
+                <attributeTypes>
+                    <attributeType name="Decimal"/>
+                    <attributeType name="Integer"/>
+                </attributeTypes>
+            </property>
         </propertyGroup>
+        <propertyGroup caption="Compare">
+            <property key="defaultMode" type="enumeration" defaultValue="ago">
+                <caption>Default tab</caption>
+                <description>Comparison shown when the page opens</description>
+                <enumerationValues>
+                    <enumerationValue key="ago">4 weeks ago</enumerationValue>
+                    <enumerationValue key="cohort">Cohort average</enumerationValue>
+                    <enumerationValue key="none">None</enumerationValue>
+                </enumerationValues>
+            </property>
+            <property key="nowLabel" type="expression" required="false">
+                <caption>Now label</caption>
+                <description>Legend text for the main series, e.g. 'Now · week ' + toString($currentObject/CurrentWeek)</description>
+                <returnType type="String"/>
+            </property>
+            <property key="agoLabel" type="expression" required="false">
+                <caption>4 weeks ago label</caption>
+                <description>Legend text for the 4 weeks ago series, e.g. 'Week ' + toString($currentObject/CurrentWeek - 4)</description>
+                <returnType type="String"/>
+            </property>
         <propertyGroup caption="Appearance">
             <property key="maxValue" type="integer" defaultValue="100">
                 <caption>Max value</caption>
