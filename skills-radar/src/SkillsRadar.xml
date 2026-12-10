@@ -64,6 +64,7 @@
                 <description>Legend text for the 4 weeks ago series, e.g. 'Week ' + toString($currentObject/CurrentWeek - 4)</description>
                 <returnType type="String"/>
             </property>
+        </propertyGroup>
         <propertyGroup caption="Appearance">
             <property key="maxValue" type="integer" defaultValue="100">
                 <caption>Max value</caption>
