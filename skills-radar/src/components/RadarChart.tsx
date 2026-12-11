@@ -22,8 +22,30 @@ interface RadarChartProps {
     goodThreshold?: number;
 }
 
-const VIEW_W = 420;
-const LABEL_PAD = 36;
+// Fixed drawing geometry; the SVG scales to the card width and keeps its aspect ratio,
+// so a narrow card gets no empty bands and side labels stay inside the viewBox.
+const RADIUS = 110;
+const SIDE_PAD = 92; // room for side labels such as "Communication"
+const TOP_PAD = 44;
+const BOTTOM_PAD = 52;
+const VIEW_W = 2 * (RADIUS + SIDE_PAD);
+const VIEW_H = TOP_PAD + 2 * RADIUS + BOTTOM_PAD;
+const LINE_H = 13;
+
+// Splits a long label into at most two lines at the space closest to the middle.
+function splitLabel(label: string): string[] {
+    if (label.length <= 12 || !label.includes(" ")) {
+        return [label];
+    }
+    const mid = label.length / 2;
+    let best = -1;
+    for (let i = 0; i < label.length; i++) {
+        if (label[i] === " " && (best < 0 || Math.abs(i - mid) < Math.abs(best - mid))) {
+            best = i;
+        }
+    }
+    return [label.slice(0, best), label.slice(best + 1)];
+}
 
 function clamp(v: number, max: number): number {
     return Math.max(0, Math.min(max, v));
@@ -47,8 +69,8 @@ export function RadarChart(props: RadarChartProps): ReactElement {
 
     const n = points.length;
     const cx = VIEW_W / 2;
-    const cy = height / 2;
-    const radius = Math.max(40, Math.min(VIEW_W / 2, height / 2) - LABEL_PAD - (showValues ? 14 : 4));
+    const cy = TOP_PAD + RADIUS;
+    const radius = RADIUS;
     const at = (i: number, v: number): [number, number] => {
         const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
         const r = (radius * clamp(v, maxValue)) / maxValue;
@@ -74,9 +96,9 @@ export function RadarChart(props: RadarChartProps): ReactElement {
         <div className="icrm-radar__wrap">
             <svg
                 className="icrm-radar__svg"
-                viewBox={`0 0 ${VIEW_W} ${height}`}
+                viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
                 width="100%"
-                height={height}
+                style={{ maxHeight: height }}
                 role="img"
                 aria-label={ariaLabel}
             >
@@ -134,17 +156,24 @@ export function RadarChart(props: RadarChartProps): ReactElement {
                 {points.map((p, i) => {
                     const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
                     const lx = cx + Math.cos(a) * (radius + 22);
-                    const ly = cy + Math.sin(a) * (radius + 18);
+                    const lines = splitLabel(p.label);
+                    const extra = (lines.length - 1) * LINE_H;
+                    // A top label grows upwards so it does not run into the chart.
+                    const ly = cy + Math.sin(a) * (radius + 18) - (Math.sin(a) < -0.5 ? extra : 0);
                     const anchor = Math.abs(Math.cos(a)) < 0.2 ? "middle" : Math.cos(a) > 0 ? "start" : "end";
                     return (
                         <g key={i} className={active === i ? "icrm-radar__label is-active" : "icrm-radar__label"}>
                             <text x={lx} y={ly} textAnchor={anchor} className="icrm-radar__name">
-                                {p.label}
+                                {lines.map((line, k) => (
+                                    <tspan key={k} x={lx} dy={k === 0 ? 0 : LINE_H}>
+                                        {line}
+                                    </tspan>
+                                ))}
                             </text>
                             {showValues && (
                                 <text
                                     x={lx}
-                                    y={ly + 15}
+                                    y={ly + extra + 15}
                                     textAnchor={anchor}
                                     className={
                                         "icrm-radar__value" +
