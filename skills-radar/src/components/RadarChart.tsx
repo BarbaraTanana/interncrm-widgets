@@ -25,7 +25,7 @@ interface RadarChartProps {
 // Fixed drawing geometry; the SVG scales to the card width and keeps its aspect ratio,
 // so a narrow card gets no empty bands and side labels stay inside the viewBox.
 const RADIUS = 110;
-const SIDE_PAD = 92; // room for side labels such as "Communication"
+const SIDE_PAD = 104; // room for side labels such as "Communication"
 const TOP_PAD = 44;
 const BOTTOM_PAD = 52;
 const VIEW_W = 2 * (RADIUS + SIDE_PAD);

@@ -1,7 +1,7 @@
 {
   "name": "skillsradar",
   "widgetName": "SkillsRadar",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "Radar chart of an intern's skills (InternCRM, MVP-20)",
   "copyright": "InternCRM 2026",
   "author": "InternCRM team",
